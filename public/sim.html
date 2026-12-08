@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Couch Confidential · Simulator</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="sim">
+  <div class="tvwrap">
+    <div class="bar2"><b class="logo">🧪 Simulator</b>
+      <span class="muted">One screen for testing alone: the TV on the left, pretend phones on the right. Bots fill empty seats.</span></div>
+    <iframe id="tv" title="TV"></iframe>
+    <div class="bar2">
+      <button class="ghost small" id="addPhone">📱 Add a phone</button>
+      <button class="ghost small" id="removePhone">Remove a phone</button>
+      <button class="ghost small" id="bot">🤖 Add a bot</button>
+      <button class="ghost small" id="fresh">Start over with a new room</button>
+      <span class="muted" id="info"></span>
+    </div>
+  </div>
+  <div class="phones" id="phones"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+const NAMES = ['You', 'Sam', 'Alex', 'Jordan', 'Riley', 'Casey', 'Morgan', 'Quinn'];
+let room = JSON.parse(sessionStorage.getItem('cc-sim') || 'null');
+let phones = Number(sessionStorage.getItem('cc-sim-phones') || 2);
+
+async function boot(fresh) {
+  if (fresh || !room || !(await api('/api/room?code=' + room.code)).ok) {
+    room = await api('/api/create', {});
+    sessionStorage.setItem('cc-sim', JSON.stringify(room));
+    for (let i = 0; i < 8; i++) localStorage.removeItem('cc-player' + 'sim' + i);
+    // One bot to start, so 2 phones + 1 bot = enough players to begin.
+    await api('/api/act', { code: room.code, hostToken: room.hostToken, action: 'addBot' });
+  }
+  $('#tv').src = `/tv?code=${room.code}&token=${room.hostToken}`;
+  $('#info').textContent = `Room ${room.code}`;
+  drawPhones();
+}
+function drawPhones() {
+  sessionStorage.setItem('cc-sim-phones', phones);
+  const box = $('#phones');
+  // keep existing iframes so phones don't reload
+  while (box.children.length > phones) box.lastChild.remove();
+  for (let i = box.children.length; i < phones; i++) {
+    const d = document.createElement('div'); d.className = 'ph';
+    d.innerHTML = `<span>📱 Phone ${i + 1}</span><iframe src="/play?room=${room.code}&slot=sim${i}&name=${encodeURIComponent(NAMES[i])}&auto=1"></iframe>`;
+    box.appendChild(d);
+  }
+}
+$('#addPhone').onclick = () => { if (phones < 8) { phones++; drawPhones(); } };
+$('#removePhone').onclick = () => { if (phones > 1) { phones--; drawPhones(); } };
+$('#bot').onclick = () => api('/api/act', { code: room.code, hostToken: room.hostToken, action: 'addBot' });
+$('#fresh').onclick = () => { $('#phones').innerHTML = ''; boot(true); };
+boot(false);
+</script>
+</body></html>

@@ -1,0 +1,155 @@
+// All game text lives here. Everything is original writing based on general,
+// well-known facts. Add more questions by copying a line and changing it.
+
+// ---------- Pick It (multiple choice). `answer` is the position of the right choice, starting at 0.
+const PICK = [
+  { q: 'Which planet is closest to the Sun?', choices: ['Mercury', 'Venus', 'Earth', 'Mars'], answer: 0 },
+  { q: 'What is the capital city of Australia?', choices: ['Sydney', 'Melbourne', 'Canberra', 'Perth'], answer: 2 },
+  { q: 'How many players does a soccer team have on the field at once?', choices: ['9', '10', '11', '12'], answer: 2 },
+  { q: 'What is the main ingredient in guacamole?', choices: ['Avocado', 'Cucumber', 'Green pea', 'Lime'], answer: 0 },
+  { q: 'Which organ pumps blood around your body?', choices: ['Liver', 'Heart', 'Lungs', 'Kidneys'], answer: 1 },
+  { q: 'What is the chemical symbol for gold?', choices: ['Ag', 'Au', 'Gd', 'Go'], answer: 1 },
+  { q: 'In tennis, what does the score "love" mean?', choices: ['Zero', 'Fifteen', 'A tie', 'Match point'], answer: 0 },
+  { q: 'Which country gave the Statue of Liberty to the United States?', choices: ['England', 'Spain', 'Italy', 'France'], answer: 3 },
+  { q: 'How many continents are there?', choices: ['5', '6', '7', '8'], answer: 2 },
+  { q: 'What is the largest animal that has ever lived?', choices: ['African elephant', 'Blue whale', 'T. rex', 'Giant squid'], answer: 1 },
+  { q: 'Which language has the most native speakers in the world?', choices: ['English', 'Spanish', 'Mandarin Chinese', 'Hindi'], answer: 2 },
+  { q: 'Which planet is famous for its big, bright rings?', choices: ['Saturn', 'Mars', 'Mercury', 'Venus'], answer: 0 },
+  { q: 'What kind of animal is a Komodo dragon?', choices: ['Snake', 'Lizard', 'Crocodile', 'Frog'], answer: 1 },
+  { q: 'Which vitamin does your skin make in sunlight?', choices: ['Vitamin A', 'Vitamin B12', 'Vitamin C', 'Vitamin D'], answer: 3 },
+  { q: 'What is the money used in Japan called?', choices: ['Yuan', 'Won', 'Yen', 'Baht'], answer: 2 },
+  { q: 'How many strings does a standard guitar have?', choices: ['4', '5', '6', '7'], answer: 2 },
+  { q: 'What is a baby kangaroo called?', choices: ['Joey', 'Cub', 'Kit', 'Calf'], answer: 0 },
+  { q: 'In which country is the city of Marrakech?', choices: ['Egypt', 'Morocco', 'Tunisia', 'Turkey'], answer: 1 },
+  { q: 'At sea level, water boils at how many degrees Celsius?', choices: ['90', '100', '110', '120'], answer: 1 },
+  { q: 'Who painted the ceiling of the Sistine Chapel?', choices: ['Michelangelo', 'Raphael', 'Leonardo da Vinci', 'Donatello'], answer: 0 },
+  { q: 'Which gas makes up most of the air we breathe?', choices: ['Oxygen', 'Nitrogen', 'Carbon dioxide', 'Argon'], answer: 1 },
+  { q: 'Which fruit wears its seeds on the outside?', choices: ['Raspberry', 'Kiwi', 'Strawberry', 'Fig'], answer: 2 },
+  { q: 'What is the largest country by land area?', choices: ['Canada', 'China', 'United States', 'Russia'], answer: 3 },
+  { q: 'Who wrote the play "Romeo and Juliet"?', choices: ['Charles Dickens', 'William Shakespeare', 'Jane Austen', 'Mark Twain'], answer: 1 },
+  { q: 'What is the longest bone in the human body?', choices: ['Spine', 'Shin bone', 'Thigh bone', 'Upper arm bone'], answer: 2 },
+  { q: 'In which country did the ancient Olympic Games begin?', choices: ['Italy', 'Egypt', 'Greece', 'Turkey'], answer: 2 },
+  { q: 'What is the tallest mountain above sea level?', choices: ['K2', 'Mount Everest', 'Kilimanjaro', 'Denali'], answer: 1 },
+  { q: 'What do caterpillars turn into?', choices: ['Beetles', 'Butterflies or moths', 'Dragonflies', 'Grasshoppers'], answer: 1 },
+  { q: 'Which ocean is the largest?', choices: ['Atlantic', 'Indian', 'Arctic', 'Pacific'], answer: 3 },
+  { q: 'Which is the hardest natural material?', choices: ['Gold', 'Iron', 'Quartz', 'Diamond'], answer: 3 },
+  { q: 'What color do you get by mixing blue and yellow?', choices: ['Green', 'Purple', 'Orange', 'Brown'], answer: 0 },
+  { q: 'Which desert covers much of northern Africa?', choices: ['Gobi', 'Sahara', 'Kalahari', 'Mojave'], answer: 1 },
+  { q: 'How many sides does a hexagon have?', choices: ['5', '6', '7', '8'], answer: 1 },
+  { q: 'Which is the smallest prime number?', choices: ['0', '1', '2', '3'], answer: 2 },
+];
+
+// ---------- Closest Number
+const CLOSEST = [
+  { q: 'How many bones are in an adult human body?', answer: 206, unit: 'bones' },
+  { q: 'How many keys are on a standard piano?', answer: 88, unit: 'keys' },
+  { q: 'In what year did people first walk on the Moon?', answer: 1969, unit: '' },
+  { q: 'How many days are in a leap year?', answer: 366, unit: 'days' },
+  { q: 'At sea level, water boils at how many degrees Fahrenheit?', answer: 212, unit: '°F' },
+  { q: 'In what year did the Titanic sink?', answer: 1912, unit: '' },
+  { q: 'How many squares are on a chessboard?', answer: 64, unit: 'squares' },
+  { q: 'In what year did the Berlin Wall fall?', answer: 1989, unit: '' },
+  { q: 'How many teeth does an adult usually have, counting wisdom teeth?', answer: 32, unit: 'teeth' },
+  { q: 'How many sides does a stop sign have?', answer: 8, unit: 'sides' },
+  { q: 'In what year did Columbus first reach the Americas?', answer: 1492, unit: '' },
+  { q: 'How many minutes are in a full day?', answer: 1440, unit: 'minutes' },
+  { q: 'How many players are on the field for one baseball team on defense?', answer: 9, unit: 'players' },
+  { q: 'How many countries are in Africa?', answer: 54, unit: 'countries' },
+  { q: 'How many hours are in a week?', answer: 168, unit: 'hours' },
+];
+
+// ---------- Put It in Order. `items` are listed in the CORRECT order.
+const ORDER = [
+  { q: 'Oldest to newest', items: ['Great Pyramid of Giza built', 'Roman Colosseum opens', 'First Moon landing', 'First website goes live'] },
+  { q: 'Smallest to biggest planet', items: ['Mercury', 'Mars', 'Earth', 'Jupiter'] },
+  { q: 'Closest to the Sun first', items: ['Venus', 'Earth', 'Jupiter', 'Neptune'] },
+  { q: 'Fewest legs to most legs', items: ['Chicken', 'Dog', 'Ant', 'Spider'] },
+  { q: 'Earliest invention to latest', items: ['Printing press', 'Telephone', 'Airplane', 'Television'] },
+  { q: 'Biggest country to smallest', items: ['Russia', 'Canada', 'Brazil', 'India'] },
+  { q: 'Smallest number to biggest', items: ['A dozen', 'A score', 'A gross', 'A thousand'] },
+  { q: 'Oldest event to newest', items: ['US Declaration of Independence', 'French Revolution begins', 'US Civil War ends', 'World War I begins'] },
+  { q: 'Fastest to slowest top speed', items: ['Peregrine falcon', 'Cheetah', 'Horse', 'Human'] },
+  { q: 'Coldest to hottest', items: ['Water freezing', 'A comfy room', 'Human body', 'Water boiling'] },
+];
+
+// ---------- Lightning True or False
+const TRUE_FALSE = [
+  ['A group of crows is called a murder.', true],
+  ['Lightning never strikes the same place twice.', false],
+  ['You can easily see the Great Wall of China from the Moon.', false],
+  ['Bananas count as berries to a botanist.', true],
+  ['Strawberries count as berries to a botanist.', false],
+  ['Venus is the hottest planet in our solar system.', true],
+  ['Sound travels faster in water than in air.', true],
+  ['The Sahara is the largest desert on Earth.', false],
+  ['A tomato is a fruit.', true],
+  ['Sharks are mammals.', false],
+  ['Octopuses have three hearts.', true],
+  ['Bats are blind.', false],
+  ["An ostrich's eye is bigger than its brain.", true],
+  ['Penguins live at the North Pole.', false],
+  ['Water gets bigger when it freezes.', true],
+  ['Diamonds are made of carbon.', true],
+  ['The Moon makes its own light.', false],
+  ['Spiders are insects.', false],
+  ['Koalas are a kind of bear.', false],
+  ['Camels store water in their humps.', false],
+  ['Africa has more countries than any other continent.', true],
+  ['A day on Venus is longer than its year.', true],
+  ['Sunlight takes about 8 minutes to reach Earth.', true],
+  ['Polar bears have black skin under their fur.', true],
+  ['Natural rubber comes from trees.', true],
+  ['Peanuts are true nuts.', false],
+  ['Australia is wider than the Moon.', true],
+  ['Butterflies can taste with their feet.', true],
+  ['Antarctica is the driest continent.', true],
+  ['Goldfish only remember things for three seconds.', false],
+  ['Mount Everest is in the Andes.', false],
+  ['Glass is made mostly from sand.', true],
+  ['Humans have more than 200 bones as adults.', true],
+  ['Pure gold sticks to a magnet.', false],
+  ['The Pacific is the deepest ocean.', true],
+  ['Honey can stay good to eat for many years.', true],
+  ['Lobsters are red when they are alive.', false],
+  ['Ants can lift many times their own weight.', true],
+  ['The Amazon river is in Africa.', false],
+  ['Hummingbirds can fly backwards.', true],
+];
+
+// ---------- Rank Your Friends ("Who is most likely to ...?")
+const RANK = [
+  'become famous', 'survive a zombie outbreak', 'forget their own birthday', 'win a TV cooking contest',
+  'get lost while holding a map', 'adopt ten pets', 'laugh at the worst possible moment', 'start their own business',
+  'sing the loudest in the car', 'fall asleep during a movie', 'eat dessert first', 'go skydiving on a whim',
+  'cry at a sad commercial', 'show up late to their own party', 'talk their way out of a parking ticket',
+  'move to another country', 'win the lottery and lose the ticket', 'befriend a total stranger in line',
+];
+
+// ---------- About Me quiz prompts. Each player gets 5 (2 number, 2 pick, 1 words).
+//   ask:    what the player sees on their own phone
+//   friend: how the game asks everyone else ({name} is replaced)
+//   finale: how the TV shows the answer in "Who Said It?"
+const ABOUT_ME = [
+  { id: 'n1', kind: 'number', ask: 'How many countries have you visited?', friend: 'How many countries has {name} visited?', max: 200 },
+  { id: 'n2', kind: 'number', ask: 'How many unread texts do you have right now?', friend: 'How many unread texts does {name} have right now?', max: 99999 },
+  { id: 'n3', kind: 'number', ask: 'How old were you when you got your first phone?', friend: 'How old was {name} when they got their first phone?', max: 100 },
+  { id: 'n4', kind: 'number', ask: 'How many hours of sleep is perfect for you?', friend: 'How many hours of sleep is perfect for {name}?', max: 24 },
+  { id: 'n5', kind: 'number', ask: 'How many cups of coffee or tea do you drink in a week?', friend: 'How many cups of coffee or tea does {name} drink in a week?', max: 500 },
+  { id: 'n6', kind: 'number', ask: 'How many pairs of shoes do you own?', friend: 'How many pairs of shoes does {name} own?', max: 1000 },
+  { id: 'n7', kind: 'number', ask: 'How many times have you moved to a new home?', friend: 'How many times has {name} moved to a new home?', max: 200 },
+  { id: 'p1', kind: 'pick', ask: 'Beach vacation or mountain cabin?', friend: 'Beach vacation or mountain cabin: what does {name} pick?', options: ['Beach vacation', 'Mountain cabin'] },
+  { id: 'p2', kind: 'pick', ask: 'Pick a favorite: pizza, tacos, sushi, or burgers?', friend: "Which is {name}'s favorite?", options: ['Pizza', 'Tacos', 'Sushi', 'Burgers'] },
+  { id: 'p3', kind: 'pick', ask: 'Morning person or night owl?', friend: 'Is {name} a morning person or a night owl?', options: ['Morning person', 'Night owl'] },
+  { id: 'p4', kind: 'pick', ask: 'Would you rather be invisible or able to fly?', friend: 'Would {name} rather be invisible or able to fly?', options: ['Invisible', 'Able to fly'] },
+  { id: 'p5', kind: 'pick', ask: 'Cats, dogs, or neither?', friend: 'Cats, dogs, or neither: what does {name} say?', options: ['Cats', 'Dogs', 'Neither'] },
+  { id: 'p6', kind: 'pick', ask: 'Your perfect Friday night?', friend: "What is {name}'s perfect Friday night?", options: ['Big party', 'Movie at home', 'Dinner out', 'In bed early'] },
+  { id: 'p7', kind: 'pick', ask: 'Favorite season?', friend: "What is {name}'s favorite season?", options: ['Spring', 'Summer', 'Fall', 'Winter'] },
+  { id: 'w1', kind: 'words', ask: "The worst job you've ever had", finale: "The worst job I've ever had" },
+  { id: 'w2', kind: 'words', ask: 'A song you secretly love', finale: 'A song I secretly love' },
+  { id: 'w3', kind: 'words', ask: 'Your most useless talent', finale: 'My most useless talent' },
+  { id: 'w4', kind: 'words', ask: 'The last thing you bought online', finale: 'The last thing I bought online' },
+  { id: 'w5', kind: 'words', ask: "A food you just can't stand", finale: "A food I just can't stand" },
+  { id: 'w6', kind: 'words', ask: "Something you're weirdly scared of", finale: "Something I'm weirdly scared of" },
+];
+
+module.exports = { PICK, CLOSEST, ORDER, TRUE_FALSE, RANK, ABOUT_ME };

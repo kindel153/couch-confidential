@@ -1,0 +1,13 @@
+{
+  "name": "couch-confidential",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Party trivia for a TV and phones, where half the questions are about the players.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/engine.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

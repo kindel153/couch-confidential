@@ -21,7 +21,7 @@ function playGame(nBots) {
   for (const n of [3, 5, 8]) {
     const { room, seen } = await playGame(n);
     assert.equal(room.rounds.length, 4, 'three rounds plus finale');
-    for (const t of ['question:pick', 'question:closest', 'question:rank', 'question:order', 'question:tf', 'question:whosaid', 'scores', 'intro', 'aboutme'])
+    for (const t of ['question:pick', 'question:closest', 'question:rank', 'question:order', 'question:tf', 'question:whosaid', 'scores', 'intro', 'aboutme', 'warn'])
       assert.ok(seen.has(t), `missed ${t}`);
     const friendItems = room.rounds.flatMap((r) => r.items).filter((i) => i.subjectId);
     assert.ok(friendItems.length >= 5, 'friend questions were made');

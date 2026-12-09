@@ -44,6 +44,7 @@ function view(room, me) {
       return act.steps ? act.answeredStep(it, a) : !!a;
     }).map((p) => p.id);
   }
+  if (room.phase === 'warn') s.warn = room.warn;
   if (room.phase === 'reveal') s.outcome = room.outcome;
   if (room.phase === 'scores' || room.phase === 'intro' || room.phase === 'results') s.prevRanks = room.prevRanks;
   if (room.phase === 'results') s.results = room.results;

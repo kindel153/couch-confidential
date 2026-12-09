@@ -21,14 +21,14 @@ const dots = (s, ids) => (ids || []).map((id) => `<span class="dot" style="backg
 
 function header(s) {
   let mid = '';
-  if (s.round && ['question', 'reveal'].includes(s.phase)) mid = `${esc(s.round.name)} · ${s.round.itemIndex + 1} of ${s.round.itemCount}${s.round.mult > 1 ? ' <span class="badge">2× POINTS</span>' : ''}`;
+  if (s.round && ['question', 'reveal', 'warn'].includes(s.phase)) mid = `${esc(s.round.name)} · ${s.round.itemIndex + 1} of ${s.round.itemCount}${s.round.mult > 1 ? ' <span class="badge">2× POINTS</span>' : ''}`;
   return `<header><div class="logo">Couch <span>Confidential</span></div><div>${mid}</div><div class="muted">Room <b>${esc(s.code)}</b></div></header>`;
 }
 
 function hostbar(s) {
   const b = [];
   if (s.phase === 'aboutme') b.push('<button class="ghost small" data-act="skip">Skip waiting ▶</button>');
-  if (s.phase === 'intro' || s.phase === 'reveal' || s.phase === 'scores') b.push('<button class="ghost small" data-act="skip">Next ▶</button>');
+  if (['intro', 'warn', 'reveal', 'scores'].includes(s.phase)) b.push('<button class="ghost small" data-act="skip">Next ▶</button>');
   if (s.phase === 'question') b.push('<button class="ghost small" data-act="skip">End timer</button>');
   return `<div class="hostbar">${b.join('')}</div>`;
 }
@@ -150,6 +150,10 @@ function render() {
       <div class="bigword pop" style="font-size:7vw">${esc(s.round.name)}</div>
       <div style="font-size:2.2vw" class="rise">${esc(s.round.tagline)}</div>
       ${s.round.mult > 1 ? '<div class="badge pop" style="font-size:2.5vw;padding:.4em 1em">DOUBLE POINTS</div>' : ''}</div>${hostbar(s)}`;
+  } else if (s.phase === 'warn') {
+    body = `${header(s)}<div class="stage center"><div class="bigword pop" style="font-size:7vw">⚡ ${esc(s.warn.title)}</div>
+      <div style="font-size:2.6vw;font-weight:800" class="rise">${esc(s.warn.title2)}</div>
+      <div style="font-size:2.2vw" class="rise muted">${esc(s.warn.text)}</div></div>${hostbar(s)}`;
   } else if (s.phase === 'question') {
     const it = s.item, sub = it.subjectId && playerById(s, it.subjectId);
     const voters = s.players.filter((p) => p.id !== it.subjectId);

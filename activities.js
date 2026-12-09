@@ -122,10 +122,12 @@ const ACTIVITIES = {
 
   tf: {
     title: 'Lightning True or False',
-    howTo: '5 quick statements. True or false? Be fast!',
+    howTo: '5 quick statements, 8 seconds each. True or false?',
     steps: 5,
-    stepSeconds: 5,
-    seconds: 25,
+    stepSeconds: 8,
+    seconds: 40,
+    // Shown on a heads-up screen just before this activity starts.
+    warning: { title: 'Speed round!', text: '5 statements, 8 seconds each. Get your thumbs ready on TRUE and FALSE.' },
     publicData: (it) => ({ step: it.step, total: it.data.statements.length, text: it.data.statements[it.step][0], stepEndsAt: it.stepEndsAt }),
     accept(it, prev, input, now) {
       const i = Number(input && input.i);

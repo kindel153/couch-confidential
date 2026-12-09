@@ -10,7 +10,7 @@ const COLORS = [
 ];
 const MIN_PLAYERS = 3;
 const MAX_PLAYERS = 8;
-const TIMES = { intro: 4, reveal: 8, scores: 7, aboutMe: 180 };
+const TIMES = { intro: 4, warn: 5, reveal: 8, scores: 7, aboutMe: 180 };
 const BOT_NAMES = ['Robo Rita', 'Beep Bob', 'Sir Bolt', 'Pixel Pam', 'Gizmo Gus', 'Chip Chloe', 'Data Dan', 'Byte Bea'];
 const BOT_WORDS = ['Mime school', 'A song about tacos', 'Juggling spoons', 'A lamp shaped like a duck', 'Celery', 'Escalators', 'Night shift at a car wash', 'Whistling with my nose'];
 
@@ -40,7 +40,8 @@ class Room {
   // ---------- helpers ----------
   get host() { return this.players.find((p) => !p.isBot) || null; }
   changed() { this.touched = Date.now(); this.onChange(this); }
-  scale(sec) { return sec * (this.quick ? 0.4 : 1) * 1000; }
+  // Quick test mode shortens the waiting screens only, never the time players get to answer.
+  scale(sec, answering = false) { return sec * (this.quick && !answering ? 0.4 : 1) * 1000; }
   after(sec, fn) { clearTimeout(this.timer); this.timer = setTimeout(fn, this.scale(sec)); }
   clearTimers() { clearTimeout(this.timer); clearTimeout(this.stepTimer); this.botTimers.forEach(clearTimeout); this.botTimers = []; }
   bot(ms, fn) { this.botTimers.push(setTimeout(fn, ms)); }
@@ -210,15 +211,23 @@ class Room {
     this.clearTimers();
     const it = this.rounds[this.ri].items[this.ii];
     const act = ACTIVITIES[it.type];
+    if (act.warning && this.phase !== 'warn') {
+      // Heads-up screen before fast activities, so nobody is caught off guard.
+      this.phase = 'warn';
+      this.item = null; this.outcome = null;
+      this.warn = { ...act.warning, title2: act.title };
+      this.after(TIMES.warn, () => this.startItem());
+      return this.changed();
+    }
     const now = Date.now();
     it.startedAt = now;
-    it.endsAt = now + this.scale(act.seconds);
-    if (act.steps) { it.step = 0; it.stepEndsAt = now + this.scale(act.stepSeconds); this.stepTimer = setTimeout(() => this.advanceStep(), this.scale(act.stepSeconds)); }
+    it.endsAt = now + this.scale(act.seconds, true);
+    if (act.steps) { it.step = 0; it.stepEndsAt = now + this.scale(act.stepSeconds, true); this.stepTimer = setTimeout(() => this.advanceStep(), this.scale(act.stepSeconds, true)); }
     this.item = it;
     this.answers = new Map();
     this.outcome = null;
     this.phase = 'question';
-    if (!act.steps) this.after(act.seconds, () => this.reveal());
+    if (!act.steps) { clearTimeout(this.timer); this.timer = setTimeout(() => this.reveal(), this.scale(act.seconds, true)); }
     this.scheduleBots();
     this.changed();
   }
@@ -229,8 +238,8 @@ class Room {
     clearTimeout(this.stepTimer);
     if (it.step >= act.steps - 1) return this.reveal();
     it.step++;
-    it.stepEndsAt = Date.now() + this.scale(act.stepSeconds);
-    this.stepTimer = setTimeout(() => this.advanceStep(), this.scale(act.stepSeconds));
+    it.stepEndsAt = Date.now() + this.scale(act.stepSeconds, true);
+    this.stepTimer = setTimeout(() => this.advanceStep(), this.scale(act.stepSeconds, true));
     this.scheduleBots();
     this.changed();
   }
@@ -318,7 +327,7 @@ class Room {
   // Host button: skip ahead from wherever we are.
   skip() {
     if (this.phase === 'aboutme') this.finishAboutMe();
-    else if (this.phase === 'intro') this.startItem();
+    else if (this.phase === 'intro' || this.phase === 'warn') this.startItem();
     else if (this.phase === 'question') this.reveal();
     else if (this.phase === 'reveal' || this.phase === 'scores') this.next();
   }
@@ -339,7 +348,7 @@ class Room {
 
   scheduleBots() {
     const it = this.item, act = ACTIVITIES[it.type];
-    const window = this.scale(act.steps ? act.stepSeconds : act.seconds);
+    const window = this.scale(act.steps ? act.stepSeconds : act.seconds, true) * (this.quick ? 0.4 : 1); // bots answer sooner in quick mode
     for (const p of this.players.filter((x) => x.isBot && this.eligible(x))) {
       const wait = window * (0.15 + Math.random() * 0.55);
       const uid = it.uid, step = it.step;

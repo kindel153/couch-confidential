@@ -20,7 +20,7 @@ A party trivia game for game night. The TV shows the game, and everyone plays on
 | Closest Number | Type a number | 150 for closest, 75 for second |
 | Rank Your Friends | Tap players from most to least likely | 50 per spot that matches the group |
 | Put It in Order | Tap 4 items in order | 50 per item in the right spot |
-| Lightning True or False | 5 quick statements | 40 per right answer |
+| Lightning True or False | 5 quick statements, 8 seconds each (a heads-up screen comes first) | 40 per right answer |
 | Who Said It? (finale) | Pick who wrote the answer | 200 if right; the writer gets 100 per player fooled |
 
 **Mystery bonus:** when a question is about you, you sit it out, and you earn 30 points for each player who gets it wrong.
@@ -29,7 +29,7 @@ A party trivia game for game night. The TV shows the game, and everyone plays on
 
 ### Testing alone: the simulator
 
-Open **/sim**. It shows the TV and two pretend phones side by side, plus a bot. You control every phone yourself. Use "Add a phone" or "Add a bot" for more players, and turn on **Quick test mode** on the TV for shorter timers.
+Open **/sim**. It shows the TV and two pretend phones side by side, plus a bot. You control every phone yourself. Use "Add a phone" or "Add a bot" for more players, and turn on **Quick test mode** on the TV to shorten the in-between screens (answer timers stay the same).
 
 ### On your own computer
 

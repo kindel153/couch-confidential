@@ -165,6 +165,8 @@ function render() {
     body = aboutMeScreen(s);
   } else if (s.phase === 'intro') {
     body = status(`Get ready!<br>${esc(s.round.name)}`, esc(s.round.tagline));
+  } else if (s.phase === 'warn') {
+    body = status(`⚡ ${esc(s.warn.title)}`, esc(s.warn.text));
   } else if (s.phase === 'question') {
     const it = s.item;
     const stepDone = it.type === 'tf' && s.myAnswer && s.myAnswer[it.data.step] !== undefined;
